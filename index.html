@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Watch & Earn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ad Dekhun Taka Earn Korun</h1>
+            <div class="balance-card">
+                <p>Apnar Balance:</p>
+                <h2><span id="balance">0</span> Coins</h2>
+            </div>
+        </header>
+
+        <main>
+            <h3>Available Ads</h3>
+            <div class="ad-grid">
+                <div class="ad-card">
+                    <div class="ad-icon">📺</div>
+                    <h4>Video Ad</h4>
+                    <p>Duration: 5s</p>
+                    <button onclick="watchAd(10)">Watch (+10 Coins)</button>
+                </div>
+                <div class="ad-card">
+                    <div class="ad-icon">🎁</div>
+                    <h4>Special Offer</h4>
+                    <p>Duration: 3s</p>
+                    <button onclick="watchAd(5)">View (+5 Coins)</button>
+                </div>
+                <div class="ad-card">
+                    <div class="ad-icon">🎮</div>
+                    <h4>Game Ad</h4>
+                    <p>Duration: 8s</p>
+                    <button onclick="watchAd(15)">Play (+15 Coins)</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Ad Modal (Popup) -->
+        <div id="ad-modal" class="modal">
+            <div class="modal-content">
+                <h2>Ad Cholche...</h2>
+                <div class="loader"></div>
+                <p>Doya kore <span id="timer">0</span> second opekkha korun.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.balance-card h2 {
+    margin: 10px 0 0 0;
+    font-size: 2.5em;
+}
+
+.ad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.ad-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.ad-card:hover {
+    transform: translateY(-5px);
+}
+
+.ad-icon {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #00c853;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #009624;
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 300px;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}let balance = 0;
+
+function watchAd(reward) {
+    const modal = document.getElementById('ad-modal');
+    const timerSpan = document.getElementById('timer');
+    
+    // Random time between 3 to 5 seconds for simulation
+    let timeLeft = 3; 
+
+    // Show modal
+    modal.style.display = 'flex';
+    timerSpan.innerText = timeLeft;
+
+    const interval = setInterval(() => {
+        timeLeft--;
+        timerSpan.innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            modal.style.display = 'none';
+            
+            // Add coins
+            balance += reward;
+            document.getElementById('balance').innerText = balance;
+            
+            // Alert user (Optional)
+            // alert(`Abhinondon! Apni ${reward} coins peyeche.`);
+        }
+    }, 1000);
+}
+
